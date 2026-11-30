@@ -569,8 +569,11 @@ function insHTML(s, n){
     ${n.type === 'check' ? `<ul class="chk2">${n.items.map(x => `<li>${ic('square', 'sm')}<span>${fmt(x)}</span></li>`).join('')}</ul>` : ''}
     ${n.branches ? branchList(s.id, n.branches, n.type) : ''}</div>`;
 }
+function ruleRowHTML(rules, label){
+  return `<div class="rule-row"><span class="kind k-rule">${ic('shield-alert', 'xs')}${esc(label)}</span><ul>${rules.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>`;
+}
 function leafHTML(s){
-  const rules = (s.rules || []).length ? `<div class="ix t-rule"><div class="rule-row"><span class="kind k-rule">${ic('shield-alert', 'xs')}约束</span><ul>${s.rules.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div></div>` : '';
+  const rules = (s.rules || []).length ? `<div class="ix t-rule">${ruleRowHTML(s.rules, '约束')}</div>` : '';
   const nx = s.next ? `<div class="ix t-flow"><p class="ix-p"><span class="kind k-flow">${ic('corner-down-right', 'xs')}流程</span><span>${s.next.type === 'goto' ? '完成后' : ''}${flowHTML(s.id, s.next)}。</span></p></div>` : '';
   return `<section class="cardx" id="s-${esc(s.id)}"><div class="cx-h"><h3>${esc(s.title)}</h3></div>
     <div class="ins2">${s.body.map(n => insHTML(s, n)).join('')}${nx}${rules}</div></section>`;
@@ -587,7 +590,8 @@ function render(){
   document.title = `${FLOW.name} · 工作流`; $('#skillName').textContent = FLOW.name; $('#skillDesc').textContent = FLOW.description;
   let ends = [], backs = [];
   eachNode((n, sid) => { if (n.type === 'end') ends.push([sid, n]); if (n.type === 'goto' && ALL[n.to] && isBack(sid, n.to)) backs.push([sid, n]); });
-  $('#steps').innerHTML = `<div class="lane start"><div><div class="node word">开始</div></div><div class="startx"><h2>${fmt(FLOW.description)}</h2></div></div>`
+  const globalRules = (FLOW.globalRules || []).length ? ruleRowHTML(FLOW.globalRules, '全局约束') : '';
+  $('#steps').innerHTML = `<div class="lane start"><div><div class="node word">开始</div></div><div class="startx"><h2>${fmt(FLOW.description)}</h2>${globalRules}</div></div>`
     + FLOW.steps.map(stepHTML).join('')
     + `<div class="lane end"><div><div class="node word">结束</div></div><div class="endx"><p>任务在交付时结束，也可能在某一步提前结束，结束的位置见各步骤中的绿色标记。</p></div></div>`;
   const dirs = {}; RES.forEach(r => { const d = r.path.includes('/') ? r.path.split('/')[0] : ''; (dirs[d] = dirs[d] || []).push(r); });

@@ -4,16 +4,28 @@ AutoMe 收集我在开发中反复用到的 AI skills 和工作规范。你可�
 
 ## 1 能力一览
 
-| 能力 | 可以这样对 AI 说 | AI 会怎么做 | 安装方式 |
+**规则**约定 AI 在某类操作中应遵循的做法，目前两条规则默认安装。**技能（skill）**用于完成具体任务，按需安装。
+
+### 1.1 工作规则
+
+| 规则 | 适用场景 | 约定的做法 | 可以这样对 AI 说 |
 | --- | --- | --- | --- |
-| [Git 提交规范](rules/git-commit.md) | “把这次解析器修复提交一下。” | 核对暂存差异，只提交这次修复，按仓库约定写提交说明。Codex 参与时附共同作者署名。说“提交并推送”时，再核对远程分支并推送。 | 默认 |
-| [Diff 展示规范](rules/show-diff.md) | “只看解析器的改动，给我 diff。” | 按文件展示修改前后的行号和上下文。优先使用红删绿增的原生差异视图，在聊天里用标准 `diff` 代码块对照。 | 默认 |
-| [create-skill](skills/create-skill/SKILL.md) | “把我写发布说明的做法整理成一个 skill。” | 先明确 skill 何时使用、交付什么，再生成 `skill-workflow.html` 供你审阅流程和引用文件。你确认后，AI 编写或修订 `SKILL.md`，并用实例走查。 | 按需 |
-| [planning](skills/planning/SKILL.md) | “先把订单导出的需求和方案定下来，开发另排。” | 和你确定需求范围、方案和验收条件，写入设计文档。只定方案时交付文档路径，建议调用 development skill。 | 按需 |
-| [development](skills/development/SKILL.md) | “按这份已确认的设计实现订单导出，并验证结果。” | 按确认稿拆任务、实现并验收。遇到待定的设计变更时调用 planning skill，确认后按更新的设计继续。 | 按需 |
-| [fix-bug](skills/fix-bug/SKILL.md) | “查一下为什么刷新页面后草稿就丢了。” | 查明原因并说明依据。你只问原因时，AI 会询问是否继续修复。你确认具体方案后，AI 实施修复并按原场景复测。 | 按需 |
-| [grilling](skills/grilling/SKILL.md) | “我想把组内周报自动化，动手前帮我把方案问透。” | 把当前能决定的问题放在同一轮，每题给出建议。根据你的回答追问受影响的事项，最后请你确认双方理解一致。 | 按需 |
-| [draft-feishu-message](skills/draft-feishu-message/SKILL.md) | “把这次更新写成项目群通知。” | 按指定读者起草消息。群通知开头点明变化，多个要点分段写清，整条正文可以一次复制。 | 按需 |
+| [Git 提交规范](rules/git-commit.md) | 通用开发协作 | 核对暂存范围，按仓库约定写提交说明。Codex 参与时附共同作者署名，收到推送要求后核对远程分支再推送。 | “把这次解析器修复提交一下。” |
+| [Diff 展示规范](rules/show-diff.md) | 个人代码审阅习惯 | 按文件展示行号和上下文，优先用红删绿增的差异视图，在聊天里用 `diff` 代码块对照。 | “只看解析器的改动，给我 diff。” |
+
+### 1.2 通用技能
+
+| Skill | 什么时候用 | 可以这样对 AI 说 |
+| --- | --- | --- |
+| [planning](skills/planning/SKILL.md) | 开发前要定需求和方案。把范围、方案和验收条件写进一份设计文档。只定方案时，给出文档路径并建议调用 development skill。 | “先把订单导出的需求和方案定下来，开发另排。” |
+| [development](skills/development/SKILL.md) | 有了确认稿，要按它拆任务、实施并验收。遇到待定的设计变更时，调用 planning skill，确认后按更新的原文继续。 | “按这份已确认的设计实现订单导出，并验证结果。” |
+| [fix-bug](skills/fix-bug/SKILL.md) | 已有功能出现异常。只问原因时先交付诊断，确认修复方案后再改代码、按原场景复测。 | “查一下为什么刷新页面后草稿就丢了。” |
+| [grilling](skills/grilling/SKILL.md) | 有个想法或计划，想先问透其中的取舍。AI 分轮追问，每题给出建议，最后和你核对理解。 | “我想把组内周报自动化，动手前帮我把方案问透。” |
+| [create-skill](skills/create-skill/SKILL.md) | 想把重复工作做成 skill，或修订已有 skill。先审阅 HTML 工作流，确认后编写 `SKILL.md` 并用实例验证。 | “把我写发布说明的做法整理成一个 skill。” |
+
+### 1.3 个人工作流技能
+
+[draft-feishu-message](skills/draft-feishu-message/SKILL.md) 适合日常用飞书私聊同事或发群通知的人。比如对 AI 说“把这次更新写成项目群通知”，它会先点明变化，再分段列出群成员关心的事项，整条消息可以直接复制。
 
 ## 2 快速安装
 
