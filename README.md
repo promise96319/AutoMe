@@ -36,7 +36,3 @@ AutoMe 收集我在开发中反复用到的 AI skills 和工作规范。你可�
 ```
 
 需要全部能力时，可以说“按这份说明安装默认规范和全部 skill”。也可以点名安装，例如“只安装 fix-bug”或“安装 planning 和 development”。安装位置、更新方式和核对步骤见[安装说明](INSTALL.md)。
-
-## 3 了解项目
-
-想了解 `create-skill` 的设计过程和当前进度，可以从[工作索引](docs/README.md)进入。
