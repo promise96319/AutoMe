@@ -39,4 +39,4 @@ AutoMe 收集我在开发中反复用到的 AI skills 和工作规范。你可�
 
 ## 3 了解项目
 
-在本仓库参与开发时，可以查阅[协作约定](AGENTS.md)。想了解 `create-skill` 的设计过程和当前进度，可以从[工作索引](docs/README.md)进入。
+想了解 `create-skill` 的设计过程和当前进度，可以从[工作索引](docs/README.md)进入。
