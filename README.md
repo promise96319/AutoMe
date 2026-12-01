@@ -17,7 +17,7 @@ AutoMe 收集我在开发中反复用到的 AI skills 和工作规范。你可�
 
 | Skill | 什么时候用 | 可以这样对 AI 说 |
 | --- | --- | --- |
-| [planning](skills/planning/SKILL.md) | 开发前要定需求和方案。把范围、方案和验收条件写进一份设计文档。只定方案时，给出文档路径并建议调用 development skill。 | “先把订单导出的需求和方案定下来，开发另排。” |
+| [planning](skills/planning/SKILL.md) | 把需求、方案和验收条件写进一份设计文档。请你审阅时会说明，确认后将调用 development skill 开发并验证。你明确只定方案时，就交付文档。 | “帮我把订单导出的方案整理好，给我确认。” |
 | [development](skills/development/SKILL.md) | 有了确认稿，要按它拆任务、实施并验收。遇到待定的设计变更时，调用 planning skill，确认后按更新的原文继续。 | “按这份已确认的设计实现订单导出，并验证结果。” |
 | [fix-bug](skills/fix-bug/SKILL.md) | 已有功能出现异常。只问原因时先交付诊断，确认修复方案后再改代码、按原场景复测。 | “查一下为什么刷新页面后草稿就丢了。” |
 | [grilling](skills/grilling/SKILL.md) | 有个想法或计划，想先问透其中的取舍。AI 分轮追问，每题给出建议，最后和你核对理解。 | “我想把组内周报自动化，动手前帮我把方案问透。” |
