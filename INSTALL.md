@@ -14,6 +14,7 @@
 | `fix-bug` | 排查程序缺陷，按确认的方案修复并复测原问题 | [skills/fix-bug/](skills/fix-bug/) | 按需 |
 | `grilling` | 按各项决定的依赖关系分轮提问，在实施前确认方案中的关键取舍 | [skills/grilling/](skills/grilling/) | 按需 |
 | `draft-feishu-message` | 将工作结果写成可直接发送的飞书私聊消息或群通知 | [skills/draft-feishu-message/](skills/draft-feishu-message/) | 按需 |
+| `improve-workflow` | 会话结束后复盘对话，确认后优化 AutoMe 中的 skill 和 rules 并发布（写死本机仓库路径） | [skills/improve-workflow/](skills/improve-workflow/) | 按需 |
 
 用户点名时只安装所选项。未指定 AI 时，使用当前 AI 的用户级配置。用户指定多个 AI 时，分别接入。
 
