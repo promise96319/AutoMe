@@ -52,7 +52,7 @@ description: 当用户在一次会话结束后，要复盘这次对话，并据�
 
 根据用户采纳的每个优化项的类型，选择修改方式：
 
-- 如果是规则级改动，直接修改 AutoMe 中对应的 SKILL.md 或 rules 文件，并同步该 skill 的 `skill-workflow.html` 中受影响的部分。
+- 如果是规则级改动，直接修改 AutoMe 中对应的 SKILL.md 或 rules 文件，并同步该 skill 的 `skill-design.html` 中受影响的部分。
 - 如果是流程级改动，调用 create-skill，按优化提案中写明的需求完成修订或新建。
 - 如果是当前项目的背景信息，写入当前项目的 CLAUDE.md 或 AGENTS.md。
 

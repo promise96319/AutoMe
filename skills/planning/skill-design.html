@@ -475,79 +475,66 @@ code{vertical-align:1px}
 <div class="overlay" id="overlay"></div>
 <aside class="sheet" id="sheet"></aside>
 <script>
-/* FLOW_DATA_START —— 生成 skill-workflow.html 时，只替换这两行标记之间的内容 */
+/* FLOW_DATA_START —— 生成 skill-design.html 时，只替换这两行标记之间的内容 */
 const FLOW = {
-  name: "grilling",
-  description: "当用户想通过追问检验一个计划、决定或想法时使用，例如“帮我把这个方案问透”或“grill me”。",
-  summary: "按各项决定的依赖关系分轮提问，适合在动手前梳理需求范围、评审已有设计或比较备选方案。AI 查明事实，用户决定取舍，双方确认理解一致后结束访谈。",
-  globalRules: [],
-  resources: [
-    {
-      path: "references/round-example.md",
-      title: "周报示例与上游原文",
-      purpose: "用一次周报设计访谈演示每轮的提问格式，以及用户的选择如何改变下一轮"
-    }
+  name: 'planning',
+  description: '当用户要在开发前澄清需求、选择方案，或调整已确认的设计时使用。例如“先想清楚订单怎么导出”“我们改一下之前定的下载方式”。',
+  globalRules: [
+    '需要其他 skill 执行工作时，必须写明「调用 xxx skill」并实际调用，仅向用户推荐下一步时写「建议调用 xxx skill」，其中 xxx 必须换成目标 skill 的实际名称。'
   ],
+  resources: [],
   steps: [
     {
-      id: "1",
-      title: "梳理各项决定的依赖关系",
+      id: '1',
+      title: '读懂请求，找到已有设计',
       body: [
+        { type: 'do', text: '阅读用户给出的材料和相关实现，弄清谁要做什么、为什么做，以及目前的实际行为。修订已有设计时，先读取原文件，区分已确认的内容与这次提出的变化' },
         {
-          type: "do",
-          text: "从用户的想法中找出已经确定的事项和仍需讨论的取舍。把依赖某项决定的问题接在它下面，形成一棵决策树"
-        }
-      ],
-      next: {
-        type: "goto",
-        to: "2"
-      }
-    },
-    {
-      id: "2",
-      title: "找出本轮可以问的问题",
-      body: [
-        {
-          type: "do",
-          text: "沿决策树找出前置决定都已明确的问题。若一个问题取决于另一个尚未回答的问题，就留到后续轮次"
-        },
-        {
-          type: "do",
-          text: "需要从文件或工具中核实事实时，把查证直接交给使用全新上下文的子代理。等待期间先问不依赖该事实的问题，收到子代理的答复后再追问相关分支"
-        },
-        {
-          type: "decide",
-          text: "根据已定的取舍和已查明的事实，判断现在能否提问",
+          type: 'decide',
+          text: '根据已有信息选择起点',
           branches: [
             {
-              when: "已有可以提问的问题",
+              when: '这次要修订已有设计，但原文件无法读取或有多个候选',
               then: [
                 {
-                  type: "goto",
-                  to: "3",
-                  text: "问完本轮所有已具备条件的问题"
+                  type: 'ask',
+                  text: '说明查到的线索，请用户指出原文件的实际路径',
+                  branches: [
+                    { when: '用户补充了定位信息或已恢复读取', then: [ { type: 'retry', text: '按补充的信息核对原文件' } ] },
+                    { when: '当前无法取得原文件', then: [ { type: 'end', text: '交代待修订的内容及恢复所需的文件，结束本次任务' } ] }
+                  ]
                 }
               ]
             },
+            { when: '本次沿用已有的设计确认稿', then: [ { type: 'goto', to: '4', text: '沿用原稿，核对本次开发安排' } ] },
+            { when: '目标、方案和预期结果均已明确，还需要把它们写成文档或修订原文', then: [ { type: 'goto', to: '3' } ] },
+            { when: '还有影响范围、用户行为、关键方案或验收结果的取舍', then: [ { type: 'goto', to: '2' } ] }
+          ]
+        }
+      ]
+    },
+    {
+      id: '2',
+      title: '对齐会影响结果的取舍',
+      body: [
+        { type: 'do', text: '先用现有材料查清事实。还有几种可行做法时，用具体场景比较它们对用户的影响，给出推荐及理由。只有一种合理做法时，直接说明做法和依据' },
+        {
+          type: 'decide',
+          text: '根据已有答复和授权判断是否还有需要用户决定的问题',
+          branches: [
+            { when: '已明确需求，关键选择已定或在授权范围内', then: [ { type: 'goto', to: '3' } ] },
             {
-              when: "当前没有可问的问题，还有分支在等查证结果",
+              when: '仍有改变交付结果的选择需要用户决定',
               then: [
                 {
-                  type: "do",
-                  text: "等相关查证结果返回，把查明的事实补进决策树"
-                },
-                {
-                  type: "retry",
-                  text: "重新筛选本轮问题"
-                }
-              ]
-            },
-            {
-              when: "所有仍适用的分支都已问清，已无需要猜测的前提",
-              then: [
-                {
-                  type: "goto",
-                  to: "4"
+                  type: 'ask',
+                  text: '用具体场景说明尚待决定的选项和你的建议，请用户判断',
+                  branches: [
+                    { when: '修订已有设计时，用户决定沿用原先已确认的做法', then: [ { type: 'goto', to: '4', text: '沿用原稿，核对本次开发安排' } ] },
+                    { when: '回复已经足以定下范围、做法和验收条件', then: [ { type: 'goto', to: '3' } ] },
+                    { when: '答复带出了新的关键问题', then: [ { type: 'retry', text: '围绕新问题比较做法，直到能写清预期结果' } ] },
+                    { when: '用户打算稍后再定', then: [ { type: 'end', text: '交代已定的部分和下一次要决定的问题，结束本次任务' } ] }
+                  ]
                 }
               ]
             }
@@ -556,76 +543,87 @@ const FLOW = {
       ]
     },
     {
-      id: "3",
-      title: "分轮提问，按回答更新分支",
+      id: '3',
+      title: '把需求和方案写进同一份设计文档',
       body: [
         {
-          type: "do",
-          text: "逐题编号，用 `❓ **Q1** - **标题**` 这样的题头写出问句，另起一段用 `➡️` 给出推荐答案。把问句写成回答“是”即可接受该建议的形式，示例见 `references/round-example.md`"
+          type: 'do',
+          text: '修订时沿用本次工作的原设计路径。首次建文档时，优先使用用户指定的位置，或沿用目标项目的存放习惯。独立功能目录可以用 `design.md`，集中存放时可以用 `<主题>-design.md`。项目尚无惯例时，选一个容易定位且未被其他工作占用的路径'
         },
         {
-          type: "ask",
-          text: "把这一轮能问的所有问题一次交给用户，等待本轮答复",
+          type: 'check',
+          text: '把下面的内容写到足以让开发者接手的程度',
+          items: [
+            '写清要解决的问题、使用者、本次范围和约束。',
+            '说明用户会看到什么行为，采用什么方案，关键取舍的理由是什么，哪些实现细节已交给开发者。',
+            '用具体场景给出能观察到的验收结果。例如，约定导出所有筛选结果时，筛选命中 20 条、当前页显示 10 条，文件应包含 20 条。'
+          ]
+        },
+        {
+          type: 'decide',
+          text: '根据设计文档的状态准备审阅内容',
           branches: [
+            { when: '这是首次起草，或当前文件仍是草案', then: [ { type: 'do', text: '在选定路径整理文档，标出仍待确认的内容，供下一步审阅' } ] },
             {
-              when: "收到用户的答复",
-              then: [
-                {
-                  type: "do",
-                  text: "按答复更新决策树，展开新问题，移去不再适用的分支，保留尚未决定的事项"
-                },
-                {
-                  type: "goto",
-                  to: "2"
-                }
-              ]
+              when: '原文件已有确认过的内容',
+              then: [ { type: 'do', text: '整理拟替换的段落及其对行为、验收或下游工作的影响，保留原文件作为当前开发依据' } ]
             }
+          ]
+        }
+      ],
+      next: { type: 'goto', to: '4' }
+    },
+    {
+      id: '4',
+      title: '一次确认本版设计和开发安排',
+      body: [
+        {
+          type: 'decide',
+          text: '核对本版设计、调用来源，以及用户已说明的实施意向',
+          branches: [
+            { when: '本版设计已确认，且用户已授权实施、已明确只需设计或本次由开发任务发起', then: [ { type: 'goto', to: '5' } ] },
+            { when: '本次是独立规划，实施意向尚未确定或已有实施授权但设计仍待确认', then: [ { type: 'do', text: '在审阅消息中明确告诉用户「如果这版方案没问题，我会在你确认后调用 development skill，按这份设计开发并验证」' } ] },
+            { when: '本次是独立规划，设计仍待确认，用户明确只定方案或暂缓开发', then: [ { type: 'do', text: '在审阅消息中说明确认后只交付设计文档' } ] },
+            { when: '设计仍待确认，且是当前开发任务调用 planning skill', then: [ { type: 'do', text: '在审阅消息中说明，确认结果将返回当前开发任务，由它按用户最新授权接续' } ] }
+          ]
+        },
+        {
+          type: 'ask',
+          text: '把上述安排、本版文档的实际路径和待确认的内容放在同一条消息里，请用户确认。修订时展示拟改段落及其影响。设计已经确认时，只问尚未确定的实施安排',
+          branches: [
+            { when: '用户接受本版方案，或答复了已有确认稿的开发安排', then: [
+              { type: 'do', text: '用户在开发提示后肯定答复整版方案，即已授权按该版本实施。回复中另有时间或范围要求时，以最新要求为准' },
+              { type: 'goto', to: '5' }
+            ] },
+            { when: '用户决定改用原先已确认的版本', then: [ { type: 'retry', text: '按原稿和用户对原稿的实施意向核对安排' } ] },
+            { when: '用户只答复了一项取舍，或提出了影响交付结果的修改', then: [ { type: 'goto', to: '2', text: '对齐受影响的取舍，再提交整版方案' } ] },
+            { when: '用户只要求完善已定内容的表述', then: [ { type: 'goto', to: '3', text: '整理后再次核对' } ] },
+            { when: '用户推迟决定方案', then: [ { type: 'end', text: '交付可供续谈的草案路径或拟改段落，并注明待确认事项，结束本次任务' } ] }
           ]
         }
       ]
     },
     {
-      id: "4",
-      title: "请用户确认双方的理解",
+      id: '5',
+      title: '交付确认稿并执行约定的开发安排',
       body: [
+        { type: 'do', text: '将用户确认的新设计或修订写回原文件。沿用原设计时使用原确认稿。核对文件可读，向用户交付实际路径' },
         {
-          type: "ask",
-          text: "归纳已经确定的取舍，请用户确认双方对方案的理解是否一致，等待答复",
+          type: 'decide',
+          text: '按本次调用的来源和用户最后确认的安排交接',
           branches: [
-            {
-              when: "用户确认理解一致",
-              then: [
-                {
-                  type: "end",
-                  text: "结束本次任务"
-                }
-              ]
-            },
-            {
-              when: "用户指出遗漏或纠正了某项理解",
-              then: [
-                {
-                  type: "do",
-                  text: "按反馈更新决策树，重新打开受影响的分支"
-                },
-                {
-                  type: "goto",
-                  to: "2"
-                }
-              ]
-            }
+            { when: '当前开发任务调用 planning skill 来确认设计', then: [ { type: 'end', text: '将确认结果、文档实际路径和最新实施意向返回发起调用的开发任务，由该任务接续，结束本次任务' } ] },
+            { when: '这是独立规划，用户已授权现在实施，或在开发提示后确认本版并沿用该安排', then: [ { type: 'end', text: '立即调用 development skill，传入确认稿的实际路径和用户同意的实施范围，开始开发并验证，结束本次任务' } ] },
+            { when: '这是独立规划，用户明确只定稿或暂缓开发', then: [ { type: 'end', text: '交付确认稿及实际路径。留待以后开发时，可附上「建议调用 development skill」及带实际路径的调用指令，结束本次任务' } ] }
           ]
         }
-      ],
-      rules: [
-        "只有用户确认双方理解一致后，才能着手执行方案。"
       ]
     }
   ]
 };
 /* FLOW_DATA_END */
 /* RES_CONTENT_START —— 由 scripts/embed-resources.py 写入引用文件的内容，不要手动修改 */
-const RES_CONTENT = {"references/round-example.md": "用户提出“我想把每周整理工作进展这件事自动化，动手前帮我把方案问透”。AI 已派子代理查找项目里是否有周报模板。读者和发送方式都可以先定。\n\n## 1 第一轮可以一起问什么\n\n❓ **Q1** - **读者**：第一版周报先写给直属负责人，可以吗？\n\n➡️ 建议先写给直属负责人，重点写本周交付和需要协调的事项。\n\n---\n\n❓ **Q2** - **发送方式**：第一版先生成草稿，由你审阅后发送，可以吗？\n\n➡️ 建议先保留人工发送，方便你核对遗漏和措辞。\n\n## 2 下一轮取决于哪些答案\n\n- 用户接受草稿方案，下一轮可以确认草稿放在哪里方便审阅。\n- 用户改选自动发送，下一轮才需要确认发送渠道和时间。\n- 子代理查到现有模板后，AI 可以拿实际栏目跟用户讨论哪些要保留。\n\n等适用的分支都讨论完，AI 把已经确定的读者、交付方式和内容归纳给用户。用户确认理解一致后，访谈结束。\n\n流程依据 [Matt Pocock 的 grilling 原文](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/grilling/SKILL.md)。\n"};
+const RES_CONTENT = {};
 /* RES_CONTENT_END */
 </script>
 <script>
@@ -699,8 +697,11 @@ function insHTML(s, n){
     ${n.type === 'check' ? `<ul class="chk2">${n.items.map(x => `<li>${ic('square', 'sm')}<span>${fmt(x)}</span></li>`).join('')}</ul>` : ''}
     ${n.branches ? branchList(s.id, n.branches, n.type) : ''}</div>`;
 }
+function ruleRowHTML(rules, label){
+  return `<div class="rule-row"><span class="kind k-rule">${ic('shield-alert', 'xs')}${esc(label)}</span><ul>${rules.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>`;
+}
 function leafHTML(s){
-  const rules = (s.rules || []).length ? `<div class="ix t-rule"><div class="rule-row"><span class="kind k-rule">${ic('shield-alert', 'xs')}约束</span><ul>${s.rules.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div></div>` : '';
+  const rules = (s.rules || []).length ? `<div class="ix t-rule">${ruleRowHTML(s.rules, '约束')}</div>` : '';
   const nx = s.next ? `<div class="ix t-flow"><p class="ix-p"><span class="kind k-flow">${ic('corner-down-right', 'xs')}流程</span><span>${s.next.type === 'goto' ? '完成后' : ''}${flowHTML(s.id, s.next)}。</span></p></div>` : '';
   return `<section class="cardx" id="s-${esc(s.id)}"><div class="cx-h"><h3>${esc(s.title)}</h3></div>
     <div class="ins2">${s.body.map(n => insHTML(s, n)).join('')}${nx}${rules}</div></section>`;
@@ -717,7 +718,8 @@ function render(){
   document.title = `${FLOW.name} · 工作流`; $('#skillName').textContent = FLOW.name; $('#skillDesc').textContent = FLOW.description;
   let ends = [], backs = [];
   eachNode((n, sid) => { if (n.type === 'end') ends.push([sid, n]); if (n.type === 'goto' && ALL[n.to] && isBack(sid, n.to)) backs.push([sid, n]); });
-  $('#steps').innerHTML = `<div class="lane start"><div><div class="node word">开始</div></div><div class="startx"><h2>${fmt(FLOW.description)}</h2><p>${fmt(FLOW.summary)}</p></div></div>`
+  const globalRules = (FLOW.globalRules || []).length ? ruleRowHTML(FLOW.globalRules, '全局约束') : '';
+  $('#steps').innerHTML = `<div class="lane start"><div><div class="node word">开始</div></div><div class="startx"><h2>${fmt(FLOW.description)}</h2>${globalRules}</div></div>`
     + FLOW.steps.map(stepHTML).join('')
     + `<div class="lane end"><div><div class="node word">结束</div></div><div class="endx"><p>任务在交付时结束，也可能在某一步提前结束，结束的位置见各步骤中的绿色标记。</p></div></div>`;
   const dirs = {}; RES.forEach(r => { const d = r.path.includes('/') ? r.path.split('/')[0] : ''; (dirs[d] = dirs[d] || []).push(r); });
@@ -725,7 +727,7 @@ function render(){
   $('#side').innerHTML = `<div class="group"><div class="group-h">步骤</div>${ORDER.map(id => `<div class="item${ALL[id].depth > 1 ? ' l2' : ''}" data-go="${esc(id)}"><span class="k">${esc(id)}</span><span class="t">${esc(ALL[id].title)}</span></div>`).join('')}</div>
     <div class="group"><div class="group-h">文件</div><ul class="ftree"><li><span class="fn dir">${ic('folder-open', 'sm')}${esc(FLOW.name)}</span><ul>
       <li><span class="fn" data-view="text">${ic('file-text', 'sm')}SKILL.md</span></li>
-      <li><span class="fn" data-view="flow">${ic('workflow', 'sm')}skill-workflow.html</span></li>
+      <li><span class="fn" data-view="flow">${ic('workflow', 'sm')}skill-design.html</span></li>
       ${(dirs[''] || []).map(fileLi).join('')}
       ${Object.keys(dirs).filter(d => d).map(d => `<li><span class="fn dir">${ic('folder', 'sm')}${esc(d)}</span><ul>${dirs[d].map(fileLi).join('')}</ul></li>`).join('')}
     </ul></li></ul></div>`;
@@ -744,7 +746,7 @@ function stepText(s){ const h = '#'.repeat(s.depth + 2) + ` 步骤 ${s.id}：${s
   if ((s.rules || []).length) paras.push('约束：\n\n' + s.rules.map(r => `- ${r}`).join('\n'));
   return [h, ...paras].join('\n\n'); }
 function skillText(){ const g = (FLOW.globalRules || []).length ? ['约束：\n\n' + FLOW.globalRules.map(r => `- ${r}`).join('\n')] : [];
-  return [`---\nname: ${FLOW.name}\ndescription: ${FLOW.description}\n---`, `# ${FLOW.name}`, FLOW.summary, ...g, '## 工作流', ...FLOW.steps.map(stepText)].join('\n\n') + '\n'; }
+  return [`---\nname: ${FLOW.name}\ndescription: ${FLOW.description}\n---`, `# ${FLOW.name}`, ...g, '## 工作流', ...FLOW.steps.map(stepText)].join('\n\n') + '\n'; }
 
 /* ---- 交互 ---- */
 function showView(v){ document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('on', t.dataset.view === v)); document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); }

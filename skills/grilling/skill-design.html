@@ -475,58 +475,157 @@ code{vertical-align:1px}
 <div class="overlay" id="overlay"></div>
 <aside class="sheet" id="sheet"></aside>
 <script>
-/* FLOW_DATA_START —— 生成 skill-workflow.html 时，只替换这两行标记之间的内容 */
+/* FLOW_DATA_START —— 生成 skill-design.html 时，只替换这两行标记之间的内容 */
 const FLOW = {
-  name: 'improve-workflow',
-  description: '当用户在一次会话结束后，要复盘这次对话，并据此优化 AutoMe 中的 skill、rules 或工作流程时使用。例如“复盘一下这次对话”、“把这次我纠正你的地方沉淀下来”等。',
-  summary: '从本次会话中用户的每一次介入出发，找出流程中需要改进的地方，形成优化提案交给用户选择。用户确认后，修改 AutoMe 源仓库中的 skill 和 rules，提交并同步到已安装的副本，下一次会话即可使用优化后的流程。',
+  name: "grilling",
+  description: "当用户想通过追问检验一个计划、决定或想法时使用，例如“帮我把这个方案问透”或“grill me”。",
+  summary: "按各项决定的依赖关系分轮提问，适合在动手前梳理需求范围、评审已有设计或比较备选方案。AI 查明事实，用户决定取舍，双方确认理解一致后结束访谈。",
   globalRules: [],
-  resources: [],
-  steps: [
-    { id: '1', title: '收集本次会话中的介入', body: [
-      { type: 'do', text: '回顾当前会话，逐条找出用户的每一次介入，包括纠正 AI 的做法、补充 AI 不知道的信息、重复提出同一要求、做出取舍、要求返工、指出 AI 问了不必问的问题、找不到合适的 skill，每条记下用户原话和当时使用的 skill 或 rule，得到介入清单' },
-      { type: 'do', text: '会话被压缩过时，在介入清单中注明只覆盖了未被压缩的部分' },
-    ], next: { type: 'goto', to: '2' } },
-    { id: '2', title: '定位要优化的地方', body: [
-      { type: 'do', text: '读取 AutoMe 本地仓库 `/Users/qinguanghui/Desktop/diy/github/AutoMe` 中与介入清单相关的 skill 和 rules 源文件；本地仓库不存在时，先从 `https://github.com/promise96319/AutoMe` 克隆到该路径' },
-      { type: 'decide', text: '对介入清单逐条判断它暴露的问题，定位要改的地方，得到优化项', branches: [
-        { when: 'AI 的做法错误或缺失', then: [{ type: 'do', text: '定位到对应 skill 或 rule 中出问题的步骤' }] },
-        { when: 'AI 缺少当前项目的背景信息', then: [{ type: 'do', text: '定位到当前项目的 CLAUDE.md 或 AGENTS.md' }] },
-        { when: '几个 skill 之间交接出错或导致返工', then: [{ type: 'do', text: '定位到交接两端的 skill' }] },
-        { when: 'AI 问了不必问的问题', then: [{ type: 'do', text: '定位到提出这个问题的步骤' }] },
-        { when: '没有合适的 skill 可用', then: [{ type: 'do', text: '列为新建 skill 的优化项' }] },
-        { when: '用户只是在做正常的取舍，或要求只适用于这一次', then: [{ type: 'do', text: '不列为优化项' }] },
-      ] },
-      { type: 'do', text: '用户重复提出过的要求，标为优先处理' },
-      { type: 'decide', text: '根据得到的优化项，判断是否需要继续', branches: [
-        { when: '没有任何优化项', then: [{ type: 'end', text: '告诉用户本次会话没有需要优化的地方，结束本次任务' }] },
-      ] },
-    ], next: { type: 'goto', to: '3' } },
-    { id: '3', title: '确认优化提案', body: [
-      { type: 'do', text: '为每个优化项写明问题、对话中的证据、要改的文件和改法，得到优化提案；增、改、删约束或修改触发描述的规则级改动附上增量 diff，改变步骤结构或新建 skill 的流程级改动写明要交给 create-skill 的需求' },
-      { type: 'ask', text: '把优化提案交给用户，请用户逐项选择接受、修改或拒绝。等待回复', branches: [
-        { when: '用户确定了要采纳的优化项', then: [{ type: 'goto', to: '4', text: '按用户确定的内容修改' }] },
-        { when: '用户对部分优化项提出修改', then: [{ type: 'do', text: '按意见修改优化提案' }, { type: 'retry', text: '重新请用户确认' }] },
-        { when: '用户拒绝了全部优化项', then: [{ type: 'end', text: '告诉用户本次不做改动，结束本次任务' }] },
-      ] },
-    ] },
-    { id: '4', title: '修改源文件', body: [
-      { type: 'decide', text: '根据用户采纳的每个优化项的类型，选择修改方式', branches: [
-        { when: '是规则级改动', then: [{ type: 'do', text: '直接修改 AutoMe 中对应的 SKILL.md 或 rules 文件，并同步该 skill 的 `skill-workflow.html` 中受影响的部分' }] },
-        { when: '是流程级改动', then: [{ type: 'do', text: '调用 create-skill，按优化提案中写明的需求完成修订或新建' }] },
-        { when: '是当前项目的背景信息', then: [{ type: 'do', text: '写入当前项目的 CLAUDE.md 或 AGENTS.md' }] },
-      ] },
-      { type: 'do', text: '新建 skill 或改变已有 skill 的用途时，同步更新 AutoMe 的 README.md 和 INSTALL.md' },
-    ], next: { type: 'goto', to: '5' } },
-    { id: '5', title: '发布优化后的流程', body: [
-      { type: 'do', text: '按 show-diff 规范向用户展示本次全部改动，再按 git-commit 规范在 AutoMe 仓库中提交' },
-      { type: 'do', text: '把改动过的 skill 目录同步到 `~/.claude/skills/` 和 `~/.agents/skills/` 中已安装的同名副本，把改动过的 rules 文件同步到 `~/.config/autome/rules/`' },
-    ], next: { type: 'end', text: '交付本次改动清单、提交记录和已同步的副本路径，询问用户是否推送到远程仓库，结束本次任务' } },
+  resources: [
+    {
+      path: "references/round-example.md",
+      title: "周报示例与上游原文",
+      purpose: "用一次周报设计访谈演示每轮的提问格式，以及用户的选择如何改变下一轮"
+    }
   ],
+  steps: [
+    {
+      id: "1",
+      title: "梳理各项决定的依赖关系",
+      body: [
+        {
+          type: "do",
+          text: "从用户的想法中找出已经确定的事项和仍需讨论的取舍。把依赖某项决定的问题接在它下面，形成一棵决策树"
+        }
+      ],
+      next: {
+        type: "goto",
+        to: "2"
+      }
+    },
+    {
+      id: "2",
+      title: "找出本轮可以问的问题",
+      body: [
+        {
+          type: "do",
+          text: "沿决策树找出前置决定都已明确的问题。若一个问题取决于另一个尚未回答的问题，就留到后续轮次"
+        },
+        {
+          type: "do",
+          text: "需要从文件或工具中核实事实时，把查证直接交给使用全新上下文的子代理。等待期间先问不依赖该事实的问题，收到子代理的答复后再追问相关分支"
+        },
+        {
+          type: "decide",
+          text: "根据已定的取舍和已查明的事实，判断现在能否提问",
+          branches: [
+            {
+              when: "已有可以提问的问题",
+              then: [
+                {
+                  type: "goto",
+                  to: "3",
+                  text: "问完本轮所有已具备条件的问题"
+                }
+              ]
+            },
+            {
+              when: "当前没有可问的问题，还有分支在等查证结果",
+              then: [
+                {
+                  type: "do",
+                  text: "等相关查证结果返回，把查明的事实补进决策树"
+                },
+                {
+                  type: "retry",
+                  text: "重新筛选本轮问题"
+                }
+              ]
+            },
+            {
+              when: "所有仍适用的分支都已问清，已无需要猜测的前提",
+              then: [
+                {
+                  type: "goto",
+                  to: "4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "3",
+      title: "分轮提问，按回答更新分支",
+      body: [
+        {
+          type: "do",
+          text: "逐题编号，用 `❓ **Q1** - **标题**` 这样的题头写出问句，另起一段用 `➡️` 给出推荐答案。把问句写成回答“是”即可接受该建议的形式，示例见 `references/round-example.md`"
+        },
+        {
+          type: "ask",
+          text: "把这一轮能问的所有问题一次交给用户，等待本轮答复",
+          branches: [
+            {
+              when: "收到用户的答复",
+              then: [
+                {
+                  type: "do",
+                  text: "按答复更新决策树，展开新问题，移去不再适用的分支，保留尚未决定的事项"
+                },
+                {
+                  type: "goto",
+                  to: "2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "4",
+      title: "请用户确认双方的理解",
+      body: [
+        {
+          type: "ask",
+          text: "归纳已经确定的取舍，请用户确认双方对方案的理解是否一致，等待答复",
+          branches: [
+            {
+              when: "用户确认理解一致",
+              then: [
+                {
+                  type: "end",
+                  text: "结束本次任务"
+                }
+              ]
+            },
+            {
+              when: "用户指出遗漏或纠正了某项理解",
+              then: [
+                {
+                  type: "do",
+                  text: "按反馈更新决策树，重新打开受影响的分支"
+                },
+                {
+                  type: "goto",
+                  to: "2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      rules: [
+        "只有用户确认双方理解一致后，才能着手执行方案。"
+      ]
+    }
+  ]
 };
 /* FLOW_DATA_END */
 /* RES_CONTENT_START —— 由 scripts/embed-resources.py 写入引用文件的内容，不要手动修改 */
-const RES_CONTENT = {};
+const RES_CONTENT = {"references/round-example.md": "用户提出“我想把每周整理工作进展这件事自动化，动手前帮我把方案问透”。AI 已派子代理查找项目里是否有周报模板。读者和发送方式都可以先定。\n\n## 1 第一轮可以一起问什么\n\n❓ **Q1** - **读者**：第一版周报先写给直属负责人，可以吗？\n\n➡️ 建议先写给直属负责人，重点写本周交付和需要协调的事项。\n\n---\n\n❓ **Q2** - **发送方式**：第一版先生成草稿，由你审阅后发送，可以吗？\n\n➡️ 建议先保留人工发送，方便你核对遗漏和措辞。\n\n## 2 下一轮取决于哪些答案\n\n- 用户接受草稿方案，下一轮可以确认草稿放在哪里方便审阅。\n- 用户改选自动发送，下一轮才需要确认发送渠道和时间。\n- 子代理查到现有模板后，AI 可以拿实际栏目跟用户讨论哪些要保留。\n\n等适用的分支都讨论完，AI 把已经确定的读者、交付方式和内容归纳给用户。用户确认理解一致后，访谈结束。\n\n流程依据 [Matt Pocock 的 grilling 原文](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/grilling/SKILL.md)。\n"};
 /* RES_CONTENT_END */
 </script>
 <script>
@@ -618,7 +717,7 @@ function render(){
   document.title = `${FLOW.name} · 工作流`; $('#skillName').textContent = FLOW.name; $('#skillDesc').textContent = FLOW.description;
   let ends = [], backs = [];
   eachNode((n, sid) => { if (n.type === 'end') ends.push([sid, n]); if (n.type === 'goto' && ALL[n.to] && isBack(sid, n.to)) backs.push([sid, n]); });
-  $('#steps').innerHTML = `<div class="lane start"><div><div class="node word">开始</div></div><div class="startx"><h2>${fmt(FLOW.description)}</h2></div></div>`
+  $('#steps').innerHTML = `<div class="lane start"><div><div class="node word">开始</div></div><div class="startx"><h2>${fmt(FLOW.description)}</h2><p>${fmt(FLOW.summary)}</p></div></div>`
     + FLOW.steps.map(stepHTML).join('')
     + `<div class="lane end"><div><div class="node word">结束</div></div><div class="endx"><p>任务在交付时结束，也可能在某一步提前结束，结束的位置见各步骤中的绿色标记。</p></div></div>`;
   const dirs = {}; RES.forEach(r => { const d = r.path.includes('/') ? r.path.split('/')[0] : ''; (dirs[d] = dirs[d] || []).push(r); });
@@ -626,7 +725,7 @@ function render(){
   $('#side').innerHTML = `<div class="group"><div class="group-h">步骤</div>${ORDER.map(id => `<div class="item${ALL[id].depth > 1 ? ' l2' : ''}" data-go="${esc(id)}"><span class="k">${esc(id)}</span><span class="t">${esc(ALL[id].title)}</span></div>`).join('')}</div>
     <div class="group"><div class="group-h">文件</div><ul class="ftree"><li><span class="fn dir">${ic('folder-open', 'sm')}${esc(FLOW.name)}</span><ul>
       <li><span class="fn" data-view="text">${ic('file-text', 'sm')}SKILL.md</span></li>
-      <li><span class="fn" data-view="flow">${ic('workflow', 'sm')}skill-workflow.html</span></li>
+      <li><span class="fn" data-view="flow">${ic('workflow', 'sm')}skill-design.html</span></li>
       ${(dirs[''] || []).map(fileLi).join('')}
       ${Object.keys(dirs).filter(d => d).map(d => `<li><span class="fn dir">${ic('folder', 'sm')}${esc(d)}</span><ul>${dirs[d].map(fileLi).join('')}</ul></li>`).join('')}
     </ul></li></ul></div>`;
@@ -645,7 +744,7 @@ function stepText(s){ const h = '#'.repeat(s.depth + 2) + ` 步骤 ${s.id}：${s
   if ((s.rules || []).length) paras.push('约束：\n\n' + s.rules.map(r => `- ${r}`).join('\n'));
   return [h, ...paras].join('\n\n'); }
 function skillText(){ const g = (FLOW.globalRules || []).length ? ['约束：\n\n' + FLOW.globalRules.map(r => `- ${r}`).join('\n')] : [];
-  return [`---\nname: ${FLOW.name}\ndescription: ${FLOW.description}\n---`, `# ${FLOW.name}`, ...g, '## 工作流', ...FLOW.steps.map(stepText)].join('\n\n') + '\n'; }
+  return [`---\nname: ${FLOW.name}\ndescription: ${FLOW.description}\n---`, `# ${FLOW.name}`, FLOW.summary, ...g, '## 工作流', ...FLOW.steps.map(stepText)].join('\n\n') + '\n'; }
 
 /* ---- 交互 ---- */
 function showView(v){ document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('on', t.dataset.view === v)); document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); }

@@ -40,6 +40,6 @@
 
 已有相同引用时跳过追加，保留文件中的其他指令。核对每条选中的规范与源文件内容一致，且每个选中的指令入口都包含对应引用。
 
-**按需安装的 skill。** 将选中的 `skills/<名称>/` 整个目录复制到所选 AI 的个人 skill 目录，使入口为 `<个人 skill 目录>/<名称>/SKILL.md`。按源目录逐项核对 `SKILL.md` 和随附文件，如 `skill-workflow.html`、`references/`、`assets/`、`scripts/`、`agents/openai.yaml` 或 `LICENSE`。
+**按需安装的 skill。** 将选中的 `skills/<名称>/` 整个目录复制到所选 AI 的个人 skill 目录，使入口为 `<个人 skill 目录>/<名称>/SKILL.md`。按源目录逐项核对 `SKILL.md` 和随附文件，如 `skill-design.html`、`references/`、`assets/`、`scripts/`、`agents/openai.yaml` 或 `LICENSE`。
 
 再次安装时，内容一致的项跳过，已有的 AutoMe 副本就地更新。遇到来源不同或无法确认的同名项，或者有需要保留的本地改动时，先向用户指出差异。完成后列出本次新增、更新或已是最新的项及其本地路径。
