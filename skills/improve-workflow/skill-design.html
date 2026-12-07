@@ -382,7 +382,7 @@ code{vertical-align:1px}
 .kw-ask{background:hsl(var(--ask-bg));color:hsl(var(--ask))}
 .rule-row ul:has(> li:only-child){list-style:none;padding-left:0}
 
-/* ===== 第 7 版：执行配色、文件树、流程图视图 ===== */
+/* ===== 第 7 版：执行配色、文件树、设计稿视图 ===== */
 :root{--do:212 85% 42%;--do-bg:212 95% 95%;--do-dot:212 80% 55%}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--do:212 92% 70%;--do-bg:212 50% 16%;--do-dot:212 85% 62%}}
 :root[data-theme="dark"]{--do:212 92% 70%;--do-bg:212 50% 16%;--do-dot:212 85% 62%}
@@ -454,11 +454,73 @@ code{vertical-align:1px}
 .src-d{margin-top:16px}
 .src-d summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:500;color:hsl(var(--muted-foreground))}
 .src-d .src{margin-top:10px}
+
+/* ===== 第 8 版：元素模型（标准、动作性质、用户参与、产物）与概览 ===== */
+.k-std{background:hsl(var(--pink-bg));color:hsl(var(--pink))}
+.ix.t-std::before{background:hsl(var(--pink))}
+.act{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:5px;font-size:11.5px;font-weight:600;flex:none;vertical-align:top;margin:3px 4px 0 0;line-height:1}
+.act .ic{width:11px;height:11px}
+.act.write{background:hsl(var(--danger-bg));color:hsl(var(--danger))}
+.act.external{background:hsl(var(--warning-bg));color:hsl(var(--warning))}
+.act.need{background:hsl(var(--ask-bg));color:hsl(var(--ask))}
+.ix-p > .act{margin:3px 0 0}
+.prod{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;margin:3px 0 0 6px;border-radius:5px;font-size:12px;font-weight:500;line-height:1;vertical-align:top;background:hsl(var(--success-bg));color:hsl(var(--success));white-space:nowrap}
+.prod .ic{width:11px;height:11px}
+.side .item .mk{display:inline-flex;gap:3px;margin-left:auto}
+.side .item .mk i{width:6px;height:6px;border-radius:50%}
+.mk .m-ask{background:hsl(var(--ask))} .mk .m-write{background:hsl(var(--danger))}
+/* 概览 */
+.ov{display:grid;gap:18px}
+.ov-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:720px){.ov-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ov-n{padding:14px 16px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card))}
+.ov-n b{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.ov-n span{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.ov-c{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden}
+.ov-h{display:flex;align-items:baseline;gap:10px;padding:16px 20px 12px}
+.ov-h h3{margin:0;font-size:15.5px;font-weight:650}
+.ov-h p{margin:0;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.ov table{font-size:13.5px}
+.ov th,.ov td{height:auto;padding:10px 14px;text-align:left;vertical-align:top;line-height:1.7}
+.ov th:first-child,.ov td:first-child{padding-left:20px;width:150px}
+.ov th{background:hsl(var(--muted) / .5);font-size:12px;border-top:1px solid hsl(var(--border))}
+.ov tbody tr:hover{background:none}
+.ov .stepchip{height:24px;font-size:12px}
+.ov .when{display:block;margin-top:4px;font-size:12px;line-height:1.6;color:hsl(var(--muted-foreground))}
+.ov .need{display:inline-flex;align-items:center;height:20px;padding:0 7px;margin:3px 6px 0 0;border-radius:5px;font-size:12px;font-weight:600;line-height:1;vertical-align:top;background:hsl(var(--ask-bg));color:hsl(var(--ask))}
+.ov ul.out{list-style:none;margin:0;padding:0}
+.ov ul.out li{display:flex;gap:8px;align-items:flex-start;padding:1px 0}
+.ov ul.out .to{flex:none;color:hsl(var(--muted-foreground));font-size:12.5px}
+.why{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:hsl(var(--muted-foreground))}
+.why .ic{width:11px;height:11px;margin-right:3px;vertical-align:-1px}
+.addk{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;background:hsl(var(--muted));color:hsl(var(--foreground))}
+.ov .nowhy{color:hsl(var(--danger));font-size:12px}
+.ov .skw{padding:0 20px 18px}
+.ov .sk-d{margin:0 0 12px;font-size:13px;color:hsl(var(--muted-foreground))}
+.ov .skel{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.ov .sk{flex:1 1 150px;max-width:260px;padding:12px 14px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--background));cursor:pointer}
+.ov .sk:hover{border-color:hsl(var(--primary) / .5)}
+.ov .sk-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:1.4}
+.ov .sk-n{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;font-size:12px;font-weight:600;background:hsl(var(--primary-soft));color:hsl(var(--primary))}
+.ov .sk ul{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px dashed hsl(var(--border));font-size:13px;line-height:1.9;color:hsl(var(--muted-foreground))}
+.ov .sk li .k{margin-right:6px;font-weight:600;color:hsl(var(--primary))}
+.ov .sk-a{align-self:center;color:hsl(var(--muted-foreground))}
+.ov .sk-a .ic{width:16px;height:16px}
+.ov table.adds td:first-child{padding-left:14px;width:auto}
+.ov table.adds td.grp{padding-left:20px;width:150px;border-right:1px solid hsl(var(--border));background:hsl(var(--muted) / .3)}
+.ov table.adds td:nth-last-child(3){width:64px}
+.ov table.adds th:last-child{white-space:nowrap}
+.ov .gt{display:block;margin-top:6px;font-size:13px;font-weight:600}
+.ov .form{display:inline-block;font-size:12.5px;font-weight:500}
+.ov .flowc{width:1%;white-space:nowrap;font-size:12.5px;line-height:2.1;color:hsl(var(--muted-foreground))}
+.ov .warn{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:5px;font-size:12px;font-weight:600;line-height:1;background:hsl(var(--danger-bg));color:hsl(var(--danger))}
+.ov .ok{color:hsl(var(--muted-foreground));font-size:12.5px}
+.ov .none{padding:0 20px 16px;font-size:13px;color:hsl(var(--muted-foreground))}
 </style>
 <header class="topbar">
   <div class="logo"><i data-lucide="workflow" class="ic"></i></div>
   <div class="title"><b id="skillName"></b><span id="skillDesc"></span></div>
-  <div class="tabs"><button class="tab on" data-view="flow">工作流</button><button class="tab" data-view="text">文字版</button></div>
+  <div class="tabs"><button class="tab on" data-view="ov">概览</button><button class="tab" data-view="flow">工作流</button><button class="tab" data-view="text">文字版</button></div>
   <div class="grow"></div>
   <span class="vstat" id="vstat"></span>
   <span class="sep"></span>
@@ -468,7 +530,8 @@ code{vertical-align:1px}
   <aside class="side" id="side"></aside>
   <main class="main"><div class="content">
     <ul class="issues2" id="issues" style="display:none;margin:0 0 16px;padding:10px 14px 10px 32px;border-radius:10px;background:hsl(var(--danger-bg));color:hsl(var(--danger));font-size:13px"></ul>
-    <section class="view on" id="v-flow"><div class="flow" id="steps"></div></section>
+    <section class="view on" id="v-ov"><div class="ov" id="ov"></div></section>
+    <section class="view" id="v-flow"><div class="flow" id="steps"></div></section>
     <section class="view" id="v-text"><div class="card"><pre class="text" id="wf"></pre></div></section>
   </div></main>
 </div>
@@ -478,54 +541,38 @@ code{vertical-align:1px}
 /* FLOW_DATA_START —— 生成 skill-design.html 时，只替换这两行标记之间的内容 */
 const FLOW = {
   name: 'improve-workflow',
-  description: '当用户在一次会话结束后，要复盘这次对话，并据此优化 AutoMe 中的 skill、rules 或工作流程时使用。例如“复盘一下这次对话”、“把这次我纠正你的地方沉淀下来”等。',
-  summary: '从本次会话中用户的每一次介入出发，找出流程中需要改进的地方，形成优化提案交给用户选择。用户确认后，修改 AutoMe 源仓库中的 skill 和 rules，提交并同步到已安装的副本，下一次会话即可使用优化后的流程。',
+  description: '当用户要复盘本次会话，看看怎样让 AI 下次做得更自动、自己少参与时使用。例如“复盘一下这次对话”、“这次我一步步教了你好几遍，看看能怎么改进”等。',
+  artifacts: {
+    '参与记录': { form: '工作记录，留在会话里，不单独交付' },
+    '改进建议': { form: '回复用户的文字' },
+  },
   globalRules: [],
   resources: [],
   steps: [
-    { id: '1', title: '收集本次会话中的介入', body: [
-      { type: 'do', text: '回顾当前会话，逐条找出用户的每一次介入，包括纠正 AI 的做法、补充 AI 不知道的信息、重复提出同一要求、做出取舍、要求返工、指出 AI 问了不必问的问题、找不到合适的 skill，每条记下用户原话和当时使用的 skill 或 rule，得到介入清单' },
-      { type: 'do', text: '会话被压缩过时，在介入清单中注明只覆盖了未被压缩的部分' },
+    { id: '1', title: '梳理用户的参与', body: [
+      { type: 'do', text: '从头回顾本次会话，列出参与记录，写明用户每次参与的原话、AI 当时在做什么，以及用了哪个 skill 或规则；会话被压缩过时，读取本机保存的完整会话记录', produces: ['参与记录'],
+        why: 'AI 容易只复盘自己做了什么，或只记得最近几轮；要减少的是用户的参与，就得先看全用户参与了哪些' },
     ], next: { type: 'goto', to: '2' } },
-    { id: '2', title: '定位要优化的地方', body: [
-      { type: 'do', text: '读取 AutoMe 本地仓库 `/Users/qinguanghui/Desktop/diy/github/AutoMe` 中与介入清单相关的 skill 和 rules 源文件；本地仓库不存在时，先从 `https://github.com/promise96319/AutoMe` 克隆到该路径' },
-      { type: 'decide', text: '对介入清单逐条判断它暴露的问题，定位要改的地方，得到优化项', branches: [
-        { when: 'AI 的做法错误或缺失', then: [{ type: 'do', text: '定位到对应 skill 或 rule 中出问题的步骤' }] },
-        { when: 'AI 缺少当前项目的背景信息', then: [{ type: 'do', text: '定位到当前项目的 CLAUDE.md 或 AGENTS.md' }] },
-        { when: '几个 skill 之间交接出错或导致返工', then: [{ type: 'do', text: '定位到交接两端的 skill' }] },
-        { when: 'AI 问了不必问的问题', then: [{ type: 'do', text: '定位到提出这个问题的步骤' }] },
-        { when: '没有合适的 skill 可用', then: [{ type: 'do', text: '列为新建 skill 的优化项' }] },
-        { when: '用户只是在做正常的取舍，或要求只适用于这一次', then: [{ type: 'do', text: '不列为优化项' }] },
+    { id: '2', title: '找出可以省掉的参与', body: [
+      { type: 'decide', text: '逐条看参与记录，先分清用户当时有没有现成的答案。用户还在边看边想、尝试或改主意，以及在补充意图、取舍、验收和授权时，参与都该保留，次数再多也不算问题；用户早有答案、AI 却没做到的，按原因归类', uses: ['参与记录'],
+        why: '目标是让人只做关键的参与，不是一次都不参与；不先分开，AI 会建议把该由人决定的也省掉。试跑时，AI 见用户调了十多次样式，就建议写成规范，其实用户是自己还没想好，在边看边定', branches: [
+        { when: '用户有固定的做法，却要反复一步步教 AI', why: '这是用户最想省掉的参与：固定成流程后，说一句就能做完', then: [{ type: 'do', text: '把用户教的步骤连成一条流程，建议固定成 skill' }] },
+        { when: '已有的 skill 或规则管这件事，用户仍然要介入', why: '已经封装过却还要人介入，说明流程没起作用；不对照正文就改，容易给写清楚却没执行的条款再加一条', then: [{ type: 'do', text: '对照它的正文和实际执行，指出是没有照着走，还是出现了没覆盖的情况，建议怎样调整；不影响结果的差距忽略' }] },
+        { when: '介入是因为缺少项目信息、重复授权或机械操作', why: '这些写成 skill 也解决不了，AI 却容易什么都建议做成 skill', then: [{ type: 'do', text: '建议写进项目说明、调整权限配置，或做成脚本、hook' }] },
       ] },
-      { type: 'do', text: '用户重复提出过的要求，标为优先处理' },
-      { type: 'decide', text: '根据得到的优化项，判断是否需要继续', branches: [
-        { when: '没有任何优化项', then: [{ type: 'end', text: '告诉用户本次会话没有需要优化的地方，结束本次任务' }] },
-      ] },
+      { type: 'std', text: '建议成立的标准是：有会话中的原话为证，核对现状后问题仍然存在，并且说得出下次能省掉用户的哪次参与', checks: ['改进建议'],
+        why: 'AI 容易给出“加强沟通”这类正确但没用的建议，或把只发生一次的要求变成长期规则。试跑时还把会话里已经改好的问题又提了一遍' },
     ], next: { type: 'goto', to: '3' } },
-    { id: '3', title: '确认优化提案', body: [
-      { type: 'do', text: '为每个优化项写明问题、对话中的证据、要改的文件和改法，得到优化提案；增、改、删约束或修改触发描述的规则级改动附上增量 diff，改变步骤结构或新建 skill 的流程级改动写明要交给 create-skill 的需求' },
-      { type: 'ask', text: '把优化提案交给用户，请用户逐项选择接受、修改或拒绝。等待回复', branches: [
-        { when: '用户确定了要采纳的优化项', then: [{ type: 'goto', to: '4', text: '按用户确定的内容修改' }] },
-        { when: '用户对部分优化项提出修改', then: [{ type: 'do', text: '按意见修改优化提案' }, { type: 'retry', text: '重新请用户确认' }] },
-        { when: '用户拒绝了全部优化项', then: [{ type: 'end', text: '告诉用户本次不做改动，结束本次任务' }] },
-      ] },
+    { id: '3', title: '给出改进建议', body: [
+      { type: 'do', text: '写出改进建议，按对下次的帮助从大到小排列，不按出现次数，每条写明会话里发生了什么、建议改什么、适用于本项目还是所有项目、以后用户只需要说什么或决定什么；涉及 skill 的，注明建议调用 create-skill', produces: ['改进建议'],
+        why: '用户要据此决定做不做，最关心的是做了以后自己能少参与多少。试跑时把只适合一个项目的做法当成了通用规则，所以要写明适用范围' },
+    ], next: { type: 'end', text: '结束本次任务，交付改进建议', delivers: ['改进建议'] }, rules: [
+      { text: '禁止实施建议，是否采纳由用户决定。', why: '用户明确要求只给建议；旧版会接着修改文件、提交并同步' },
     ] },
-    { id: '4', title: '修改源文件', body: [
-      { type: 'decide', text: '根据用户采纳的每个优化项的类型，选择修改方式', branches: [
-        { when: '是规则级改动', then: [{ type: 'do', text: '直接修改 AutoMe 中对应的 SKILL.md 或 rules 文件，并同步该 skill 的 `skill-design.html` 中受影响的部分' }] },
-        { when: '是流程级改动', then: [{ type: 'do', text: '调用 create-skill，按优化提案中写明的需求完成修订或新建' }] },
-        { when: '是当前项目的背景信息', then: [{ type: 'do', text: '写入当前项目的 CLAUDE.md 或 AGENTS.md' }] },
-      ] },
-      { type: 'do', text: '新建 skill 或改变已有 skill 的用途时，同步更新 AutoMe 的 README.md 和 INSTALL.md' },
-    ], next: { type: 'goto', to: '5' } },
-    { id: '5', title: '发布优化后的流程', body: [
-      { type: 'do', text: '按 show-diff 规范向用户展示本次全部改动，再按 git-commit 规范在 AutoMe 仓库中提交' },
-      { type: 'do', text: '把改动过的 skill 目录同步到 `~/.claude/skills/` 和 `~/.agents/skills/` 中已安装的同名副本，把改动过的 rules 文件同步到 `~/.config/autome/rules/`' },
-    ], next: { type: 'end', text: '交付本次改动清单、提交记录和已同步的副本路径，询问用户是否推送到远程仓库，结束本次任务' } },
   ],
 };
 /* FLOW_DATA_END */
-/* RES_CONTENT_START —— 由 scripts/embed-resources.py 写入引用文件的内容，不要手动修改 */
+/* RES_CONTENT_START —— 由 scripts/embed-resources.sh 写入引用文件的内容，不要手动修改 */
 const RES_CONTENT = {};
 /* RES_CONTENT_END */
 </script>
@@ -537,8 +584,11 @@ const icons = () => window.lucide && lucide.createIcons();
 const FLOWS = ['goto', 'retry', 'end'];
 const RES = FLOW.resources || [];
 const resIcon = p => p.startsWith('scripts') ? 'file-code' : p.startsWith('assets') ? 'package' : 'file-text';
-const fmt = s => esc(s).replace(/`([^`]+)`/g, (m, p) => RES.some(r => r.path === p)
-  ? `<span class="resx" data-res="${esc(p)}">${ic(resIcon(p), 'xs')}${esc(p)}</span>` : `<code>${p}</code>`);
+/* 引用写成 Markdown 链接 [标题](references/xxx.md)；登记过的文件显示成可点击的标签 */
+const LINK = /\[([^\]]+)\]\(((?:references|scripts|assets)\/[^)\s]+)\)/g;
+const fmt = s => esc(s).replace(LINK, (m, t, p) => RES.some(r => r.path === p)
+  ? `<span class="resx" data-res="${esc(p)}" title="${esc(p)}">${ic(resIcon(p), 'xs')}${t}</span>` : `${t}（<code>${p}</code>）`)
+  .replace(/`([^`]+)`/g, (m, p) => `<code>${p}</code>`);
 
 const ALL = {}, ORDER = [];
 (function index(list, depth, parent){ list.forEach(s => { s.depth = depth; s.parent = parent; ALL[s.id] = s; ORDER.push(s.id); if (s.children) index(s.children, depth + 1, s.id); }); })(FLOW.steps, 1, null);
@@ -547,22 +597,53 @@ const pos = id => ORDER.indexOf(id);
 const isBack = (from, to) => pos(to) <= pos(from);
 function walk(nodes, fn, sid){ (nodes || []).forEach(n => { fn(n, sid); (n.branches || []).forEach(b => walk(b.then, fn, sid)); }); }
 function eachNode(fn){ LEAVES.forEach(id => { walk(ALL[id].body, fn, id); if (ALL[id].next) fn(ALL[id].next, id); }); }
-const pathsIn = t => (String(t || '').match(/`([^`]+)`/g) || []).map(x => x.slice(1, -1)).filter(x => /^(references|scripts|assets)\//.test(x));
+const pathsIn = t => [...String(t || '').matchAll(LINK)].map(m => m[2]);
+const ticksIn = t => (String(t || '').match(/`([^`]+)`/g) || []).map(x => x.slice(1, -1)).filter(x => /^(references|scripts|assets)\//.test(x));
 const INCOMING = {};
 eachNode((n, sid) => { if (n.type === 'goto' && ALL[n.to]) { const a = INCOMING[n.to] = INCOMING[n.to] || []; if (!a.some(x => x[0] === sid)) a.push([sid, isBack(sid, n.to)]); } });
 
 /* ---- 校验（与模板一致） ---- */
-function terminates(b){ return (b.then || []).some(x => FLOWS.includes(x.type) || (x.type === 'ask' && x.branches && x.branches.every(terminates))); }
+const NESTS = x => (x.type === 'ask' || x.type === 'decide') && x.branches;
+const ruleText = r => typeof r === 'string' ? r : r.text;
+/* 增补：步骤正文里的每条指令、约束和分支都是对骨架的增补，why 写给审阅者看，不导出到 SKILL.md */
+const addKind = n => n.add || (n.type === 'ask' ? '卡点' : n.type === 'std' ? '标准' : n.type === 'decide' ? '分支' : (n.produces || n.uses) ? '产物' : '做法');
+function additions(){ const out = [];
+  LEAVES.forEach(id => { const s = ALL[id];
+    (function w(nodes, top){ (nodes || []).forEach(n => { if (FLOWS.includes(n.type) || !(top || NESTS(n))) return; out.push([id, addKind(n), n.text, n.why]); (n.branches || []).forEach(b => { if (b.why) out.push([id, '分支', '如果' + b.when, b.why]); w(b.then, false); }); }); })(s.body, true);
+    (s.rules || []).forEach(r => out.push([id, '约束', ruleText(r), r.why])); });
+  (FLOW.globalRules || []).forEach(r => out.push(['全局', '约束', ruleText(r), r.why]));
+  return out; }
+const whyHTML = w => w ? `<span class="why">${ic('lightbulb')}${fmt(w)}</span>` : '';
+function terminates(b){ return (b.then || []).some(x => FLOWS.includes(x.type) || (NESTS(x) && x.branches.every(terminates))); }
+/* 产物：每个名字由哪一步产生、哪一步使用、在哪里交付 */
+function artifacts(){
+  const A = {}; const get = k => A[k] = A[k] || {by: [], use: [], deliv: []};
+  const add = (arr, sid) => { if (!arr.includes(sid)) arr.push(sid); };
+  eachNode((n, sid) => { (n.produces || []).forEach(k => { add(get(k).by, sid); (get(k).txt = get(k).txt || []).push(n.text); }); (n.uses || []).forEach(k => add(get(k).use, sid)); (n.delivers || []).forEach(k => add(get(k).deliv, sid)); (n.checks || []).forEach(k => (get(k).chk = get(k).chk || []).push([sid, n.text])); });
+  LEAVES.forEach(id => (ALL[id].rules || []).forEach(r => (r.checks || []).forEach(k => (get(k).chk = get(k).chk || []).push([id, ruleText(r)]))));
+  return A;
+}
 function validate(){
   const iss = [];
   ORDER.forEach(id => { const s = ALL[id];
-    if (s.depth > 3) iss.push(`步骤 ${id} 超过三层`);
+    if (s.depth > 2) iss.push(`步骤 ${id} 超过两层`);
     if (s.children && s.body) iss.push(`步骤 ${id} 同时包含指令和子步骤`);
     if (!s.body) return;
     s.body.forEach((n, i) => { if ((n.type === 'decide' || n.type === 'ask') && !(n.branches || []).length) iss.push(`步骤 ${id} 的第 ${i + 1} 条指令没有分支`); });
     if (!s.next){ const last = s.body[s.body.length - 1]; if (!last || !last.branches || !last.branches.every(terminates)) iss.push(`步骤 ${id} 没有写完成后的去向`); } });
   eachNode((n, sid) => { if (n.type === 'goto' && (!ALL[n.to] || ALL[n.to].children)) iss.push(`步骤 ${sid} 的跳转目标 ${n.to} 无效`);
-    [n.text, n.when].forEach(t => pathsIn(t).forEach(p => { if (!RES.some(r => r.path === p)) iss.push(`步骤 ${sid} 引用了未登记的资源 ${p}`); })); });
+    [n.text, n.when].forEach(t => { [...String(t || '').matchAll(LINK)].forEach(([, title, p]) => { const r = RES.find(x => x.path === p);
+        if (!r) iss.push(`步骤 ${sid} 引用了未登记的资源 ${p}`); else if (title !== r.title) iss.push(`步骤 ${sid} 中链接文字“${title}”与登记的标题“${r.title}”不一致`); });
+      ticksIn(t).forEach(p => iss.push(`步骤 ${sid} 用反引号引用了 ${p}，应写成 Markdown 链接`)); });
+    [...(n.produces || []), ...(n.uses || []), ...(n.delivers || [])].forEach(k => { if (!String(n.text || '').includes(k)) iss.push(`步骤 ${sid} 的产物“${k}”没有写进指令文字`); }); });
+  /* 元素模型：用户参与要写明需要用户做什么；产物要有来处和去处 */
+  let asks = 0, needs = 0; eachNode(n => { if (n.type === 'ask'){ asks++; if (n.need) needs++; } });
+  const adds = additions(), whys = adds.filter(a => a[3]).length;
+  if (whys && whys < adds.length) iss.push(`有 ${adds.length - whys} 条增补没有写理由（why）`);
+  if (needs && needs < asks) iss.push(`有 ${asks - needs} 处提问没有写明需要用户做什么（need）`);
+  Object.entries(artifacts()).forEach(([k, a]) => {
+    if (!a.by.length) iss.push(`产物“${k}”没有产生它的步骤`);
+    else if (!a.use.length && !a.deliv.length) iss.push(`产物“${k}”产生后没有被使用或交付`); });
   const seen = new Set(), st = [LEAVES[0]];
   while (st.length){ const id = st.pop(); if (!id || seen.has(id) || !ALL[id]) continue; seen.add(id); walk(ALL[id].body, n => { if (n.type === 'goto') st.push(n.to); }); const nx = ALL[id].next; if (nx && nx.type === 'goto') st.push(nx.to); }
   LEAVES.filter(id => !seen.has(id)).forEach(id => iss.push(`步骤 ${id} 从开始走不到`));
@@ -573,8 +654,11 @@ function validate(){
 }
 
 /* ---- 元素标签 ---- */
-const KIND = {do:['play', '执行', 'k-do'], check:['play', '执行', 'k-do'], decide:['git-branch', '判断', 'k-decide'], ask:['message-circle', '提问', 'k-ask']};
-const kindTag = t => { const [i, l, c] = KIND[t] || KIND.do; return `<span class="kind ${c}">${ic(i, 'xs')}${l}</span>`; };
+const KIND = {do:['play', '执行', 'k-do'], check:['play', '执行', 'k-do'], decide:['git-branch', '判断', 'k-decide'], ask:['message-circle', '提问', 'k-ask'], std:['ruler', '标准', 'k-std']};
+const kindTag = (t, need) => { const [i, l, c] = KIND[t] || KIND.do; return `<span class="kind ${c}">${ic(i, 'xs')}${l}${need ? ' · 用户' + esc(need) : ''}</span>`; };
+const ACT = {write:['pencil', '修改'], external:['send', '对外']};
+const actTag = a => ACT[a] ? `<span class="act ${a}">${ic(ACT[a][0])}${ACT[a][1]}</span>` : '';
+const prodTags = n => (n.produces || []).map(k => `<span class="prod">${ic('file-output')}产出 ${esc(k)}</span>`).join('');
 
 /* ---- 文案与文字版用同一套逻辑生成，只多了样式 ---- */
 function flowHTML(sid, f){
@@ -587,21 +671,24 @@ function branchList(sid, branches, kind){
   return `<ul class="bl bl-${kind}">${branches.map(b => {
     const parts = []; let nested = '';
     (b.then || []).forEach(x => {
-      if (x.type === 'ask' && x.branches){ parts.push(fmt(x.text)); nested = branchList(sid, x.branches, 'ask'); }
+      if (NESTS(x)){ parts.push((x.need ? `<span class="act need">用户${esc(x.need)}</span>` : '') + actTag(x.act) + fmt(x.text) + prodTags(x)); nested = whyHTML(x.why) + branchList(sid, x.branches, x.type); }
       else if (FLOWS.includes(x.type)) parts.push(flowHTML(sid, x));
-      else parts.push(fmt(x.text));
+      else parts.push(actTag(x.act) + fmt(x.text) + prodTags(x));
     });
-    return `<li><span class="kw kw-${kind}">如果</span><span class="cond">${fmt(b.when)}</span>，${parts.join('，')}${nested ? '：' + nested : '。'}</li>`;
+    return `<li><span class="kw kw-${kind}">如果</span><span class="cond">${fmt(b.when)}</span>，${parts.join('，')}${nested ? '：' : '。'}${whyHTML(b.why)}${nested}</li>`;
   }).join('')}</ul>`;
 }
 function insHTML(s, n){
   const tail = n.branches || n.type === 'check' ? '：' : '。';
-  return `<div class="ix t-${n.type === 'check' ? 'do' : n.type}"><p class="ix-p">${kindTag(n.type)}<span>${fmt(n.text)}${tail}</span></p>
+  return `<div class="ix t-${n.type === 'check' ? 'do' : n.type}"><p class="ix-p">${kindTag(n.type, n.need)}${actTag(n.act)}<span>${fmt(n.text)}${tail}${prodTags(n)}${whyHTML(n.why)}</span></p>
     ${n.type === 'check' ? `<ul class="chk2">${n.items.map(x => `<li>${ic('square', 'sm')}<span>${fmt(x)}</span></li>`).join('')}</ul>` : ''}
     ${n.branches ? branchList(s.id, n.branches, n.type) : ''}</div>`;
 }
+function ruleRowHTML(rules, label){
+  return `<div class="rule-row"><span class="kind k-rule">${ic('shield-alert', 'xs')}${esc(label)}</span><ul>${rules.map(r => `<li>${actTag(r.act)}${fmt(ruleText(r))}${whyHTML(r.why)}</li>`).join('')}</ul></div>`;
+}
 function leafHTML(s){
-  const rules = (s.rules || []).length ? `<div class="ix t-rule"><div class="rule-row"><span class="kind k-rule">${ic('shield-alert', 'xs')}约束</span><ul>${s.rules.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div></div>` : '';
+  const rules = (s.rules || []).length ? `<div class="ix t-rule">${ruleRowHTML(s.rules, '约束')}</div>` : '';
   const nx = s.next ? `<div class="ix t-flow"><p class="ix-p"><span class="kind k-flow">${ic('corner-down-right', 'xs')}流程</span><span>${s.next.type === 'goto' ? '完成后' : ''}${flowHTML(s.id, s.next)}。</span></p></div>` : '';
   return `<section class="cardx" id="s-${esc(s.id)}"><div class="cx-h"><h3>${esc(s.title)}</h3></div>
     <div class="ins2">${s.body.map(n => insHTML(s, n)).join('')}${nx}${rules}</div></section>`;
@@ -618,33 +705,70 @@ function render(){
   document.title = `${FLOW.name} · 工作流`; $('#skillName').textContent = FLOW.name; $('#skillDesc').textContent = FLOW.description;
   let ends = [], backs = [];
   eachNode((n, sid) => { if (n.type === 'end') ends.push([sid, n]); if (n.type === 'goto' && ALL[n.to] && isBack(sid, n.to)) backs.push([sid, n]); });
-  $('#steps').innerHTML = `<div class="lane start"><div><div class="node word">开始</div></div><div class="startx"><h2>${fmt(FLOW.description)}</h2></div></div>`
+  const globalRules = (FLOW.globalRules || []).length ? ruleRowHTML(FLOW.globalRules, '全局约束') : '';
+  $('#steps').innerHTML = `<div class="lane start"><div><div class="node word">开始</div></div><div class="startx"><h2>${fmt(FLOW.description)}</h2>${globalRules}</div></div>`
     + FLOW.steps.map(stepHTML).join('')
     + `<div class="lane end"><div><div class="node word">结束</div></div><div class="endx"><p>任务在交付时结束，也可能在某一步提前结束，结束的位置见各步骤中的绿色标记。</p></div></div>`;
   const dirs = {}; RES.forEach(r => { const d = r.path.includes('/') ? r.path.split('/')[0] : ''; (dirs[d] = dirs[d] || []).push(r); });
   const fileLi = r => `<li><span class="fn" data-res="${esc(r.path)}">${ic(resIcon(r.path), 'sm')}${esc(r.path.split('/').pop())}</span></li>`;
-  $('#side').innerHTML = `<div class="group"><div class="group-h">步骤</div>${ORDER.map(id => `<div class="item${ALL[id].depth > 1 ? ' l2' : ''}" data-go="${esc(id)}"><span class="k">${esc(id)}</span><span class="t">${esc(ALL[id].title)}</span></div>`).join('')}</div>
+  const marks = id => { if (ALL[id].children) return ''; let a = false, w = false;
+    walk(ALL[id].body, n => { if (n.type === 'ask') a = true; if (n.act === 'write' || n.act === 'external') w = true; }); (ALL[id].rules || []).forEach(r => { if (r.act) w = true; });
+    return a || w ? `<span class="mk">${a ? '<i class="m-ask" title="需要用户"></i>' : ''}${w ? '<i class="m-write" title="修改或对外"></i>' : ''}</span>` : ''; };
+  $('#side').innerHTML = `<div class="group"><div class="group-h">步骤</div>${ORDER.map(id => `<div class="item${ALL[id].depth > 1 ? ' l2' : ''}" data-go="${esc(id)}"><span class="k">${esc(id)}</span><span class="t">${esc(ALL[id].title)}</span>${marks(id)}</div>`).join('')}</div>
     <div class="group"><div class="group-h">文件</div><ul class="ftree"><li><span class="fn dir">${ic('folder-open', 'sm')}${esc(FLOW.name)}</span><ul>
       <li><span class="fn" data-view="text">${ic('file-text', 'sm')}SKILL.md</span></li>
       <li><span class="fn" data-view="flow">${ic('workflow', 'sm')}skill-design.html</span></li>
       ${(dirs[''] || []).map(fileLi).join('')}
       ${Object.keys(dirs).filter(d => d).map(d => `<li><span class="fn dir">${ic('folder', 'sm')}${esc(d)}</span><ul>${dirs[d].map(fileLi).join('')}</ul></li>`).join('')}
     </ul></li></ul></div>`;
+  renderOverview();
+}
+
+/* ---- 概览：按元素类型汇总，供审阅者快速核对 ---- */
+/* 带上分支条件遍历：fn(节点, 步骤, 条件链) */
+function walkC(nodes, fn, sid, conds){ (nodes || []).forEach(n => { fn(n, sid, conds); (n.branches || []).forEach(b => walkC(b.then, fn, sid, [...conds, {q: n.type === 'ask' ? '用户答复' : n.text, w: b.when}])); }); }
+function eachNodeC(fn){ LEAVES.forEach(id => { walkC(ALL[id].body, fn, id, []); if (ALL[id].next) fn(ALL[id].next, id, []); }); }
+const chip = id => `<span class="stepchip" data-go="${esc(id)}">步骤 ${esc(id)}</span>`;
+const whenLine = c => c.length ? `<span class="when">${c.map(x => `${fmt(x.q)}：如果${fmt(x.w)}`).join(' › ')}</span>` : '';
+function outcome(sid, b){ const t = (b.then || []).slice(-1)[0]; if (!t) return '继续往下';
+  if (t.type === 'goto') return (isBack(sid, t.to) ? '回到' : '进入') + `步骤 ${t.to}`; if (t.type === 'retry') return '然后' + t.text; if (t.type === 'end') return '结束'; if (NESTS(t)) return '继续判断'; return '继续往下'; }
+const skelCard = s => `<div class="sk" data-go="${esc(s.children ? s.children[0].id : s.id)}"><div class="sk-h"><span class="sk-n">${esc(s.id)}</span>${esc(s.title)}</div>${s.children ? `<ul>${s.children.map(c => `<li data-go="${esc(c.id)}"><span class="k">${esc(c.id)}</span>${esc(c.title)}</li>`).join('')}</ul>` : ''}</div>`;
+function addGroups(adds){ const gs = []; adds.forEach(a => { const g = gs[gs.length - 1]; if (g && g.id === a[0]) g.rows.push(a); else gs.push({id: a[0], rows: [a]}); }); return gs; }
+function renderOverview(){
+  const ends = [], asks = [], acts = [], stds = [];
+  eachNodeC((n, sid, c) => { if (n.type === 'end') ends.push([sid, n, c]); if (n.type === 'ask') asks.push([sid, n, c]); if (n.act) acts.push([sid, n.text, n.act, c]); if (n.type === 'std') stds.push([sid, n]); });
+  LEAVES.forEach(id => (ALL[id].rules || []).forEach(r => { if (r.act) acts.push([id, ruleText(r) + '（约束）', r.act, []]); }));
+  const confirmAt = asks.filter(([, n]) => n.need === '确认').map(([sid]) => pos(sid)); const firstConfirm = confirmAt.length ? Math.min(...confirmAt) : -1;
+  const A = artifacts(), names = Object.keys(A);
+  const card = (title, sub, inner) => `<section class="ov-c"><div class="ov-h"><h3>${title}</h3><p>${sub}</p></div>${inner}</section>`;
+  const table = (heads, rows, cls = '') => rows.length ? `<table class="${cls}"><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>` : '<p class="none">没有</p>';
+  const ADDS = additions();
+  const sum = [[LEAVES.length, '个步骤'], [ADDS.length, '条增补'], [ends.length, '种结局'], [asks.length, '处需要用户'], [acts.length, '处修改或对外动作'], [names.length, '个产物']];
+  $('#ov').innerHTML = `<div class="ov-sum">${sum.map(([n, l]) => `<div class="ov-n"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`
+    + card('骨架', '去掉所有增补后，skill 只剩这几步', `<div class="skw"><div class="skel">${FLOW.steps.map(skelCard).join(`<span class="sk-a">${ic('arrow-right')}</span>`)}</div></div>`)
+    + card('增补与理由', '每条增补在纠正 AI 的哪种偏差；理由只给审阅者看，不写进 SKILL.md' + (ADDS.some(a => a[3]) ? '' : '（尚未记录理由）'), table(['步骤', '类型', '增补', '理由'], addGroups(ADDS).flatMap(g => g.rows.map(([, k, t, w], i) => `<tr>${i ? '' : `<td class="grp" rowspan="${g.rows.length}">${g.id === '全局' ? '<b>全局</b>' : chip(g.id) + `<span class="gt">${esc(ALL[g.id].title)}</span>`}</td>`}<td><span class="addk">${esc(k)}</span></td><td>${fmt(t)}</td><td>${w ? fmt(w) : ADDS.some(a => a[3]) ? '<span class="nowhy">未写理由</span>' : '<span class="ok">—</span>'}</td></tr>`)), 'adds'))
+    + card('结局', '任务可能在哪里结束、各交付什么', table(['位置', '条件与交付'], ends.map(([sid, n, c]) => `<tr><td>${chip(sid)}</td><td>${fmt(n.text)}${whenLine(c)}</td></tr>`)))
+    + card('用户参与', '哪里需要用户、需要用户做什么、答复后去哪', table(['位置', '需要用户做什么', '答复与去向'], asks.map(([sid, n, c]) => `<tr><td>${chip(sid)}</td><td>${n.need ? `<span class="need">用户${esc(n.need)}</span>` : ''}${fmt(n.text)}${whenLine(c)}</td><td><ul class="out">${(n.branches || []).map(b => `<li><span>${fmt(b.when)}</span><span class="to">→ ${esc(outcome(sid, b))}</span></li>`).join('')}</ul></td></tr>`)))
+    + card('修改与对外动作', '会改动文件或对外发生影响的地方；按步骤顺序标出是否发生在用户第一次确认之前', table(['位置', '动作', '时机'], acts.map(([sid, t, a, c]) => `<tr><td>${chip(sid)}</td><td>${actTag(a)}${fmt(t)}${whenLine(c)}</td><td>${firstConfirm >= 0 && pos(sid) < firstConfirm ? `<span class="warn">${ic('alert-triangle', 'xs')}确认之前</span>` : '<span class="ok">确认之后</span>'}</td></tr>`)))
+    + card('产物', '每个产物是什么形式、包含什么、要满足什么，以及在哪里产生、使用和交付', table(['产物', '形式', '包含', '合格要求', '流转'], names.map(k => { const d = (FLOW.artifacts || {})[k] || {}, m = (A[k].txt || []).map(t => (t.match(/写明(.+)$/) || [])[1]).filter(Boolean);
+      const flow = [['产生', A[k].by], ['使用', A[k].use], ['交付', A[k].deliv]].filter(x => x[1].length).map(([l, ids]) => `${l} ${ids.map(chip).join(' ')}`).join('<br>');
+      return `<tr><td><b>${esc(k)}</b></td><td>${d.form ? `<span class="form">${fmt(d.form)}</span>` : '<span class="nowhy">未写形式</span>'}</td><td>${m.length ? m.map(fmt).join('<br>') : '<span class="ok">—</span>'}</td><td>${(A[k].chk || []).length ? A[k].chk.map(([sid, t]) => fmt(t)).join('<br>') : '<span class="ok">—</span>'}</td><td class="flowc">${flow}</td></tr>`; })))
+    + card('标准', 'AI 凭什么认为做对了、做完了', table(['位置', '标准'], stds.map(([sid, n]) => `<tr><td>${chip(sid)}</td><td>${fmt(n.text)}</td></tr>`)));
 }
 
 
 /* ---- 文字版导出（与模板一致） ---- */
 function flowText(sid, f){ if (f.type === 'goto') return (isBack(sid, f.to) ? `回到步骤 ${f.to}` : `进入步骤 ${f.to}`) + (f.text ? `，${f.text}` : ''); if (f.type === 'retry') return `然后${f.text}`; return f.text; }
 function branchLines(sid, branches, ind){ return branches.map(b => { const parts = []; let nested = '';
-  (b.then || []).forEach(x => { if (x.type === 'ask' && x.branches){ parts.push(x.text); nested = '\n' + branchLines(sid, x.branches, ind + '  '); } else if (FLOWS.includes(x.type)) parts.push(flowText(sid, x)); else parts.push(x.text); });
+  (b.then || []).forEach(x => { if (NESTS(x)){ parts.push(x.text); nested = '\n' + branchLines(sid, x.branches, ind + '  '); } else if (FLOWS.includes(x.type)) parts.push(flowText(sid, x)); else parts.push(x.text); });
   return `${ind}- 如果${b.when}，${parts.join('，')}${nested ? '：' + nested : '。'}`; }).join('\n'); }
 function stepText(s){ const h = '#'.repeat(s.depth + 2) + ` 步骤 ${s.id}：${s.title}`;
   if (s.children) return [h, ...s.children.map(stepText)].join('\n\n');
   const paras = s.body.map(n => n.type === 'check' ? `${n.text}：\n\n` + n.items.map(x => `- [ ] ${x}`).join('\n') : n.branches ? `${n.text}：\n\n` + branchLines(s.id, n.branches, '') : `${n.text}。`);
   if (s.next) paras.push(s.next.type === 'goto' ? `完成后${flowText(s.id, s.next)}。` : `${flowText(s.id, s.next)}。`);
-  if ((s.rules || []).length) paras.push('约束：\n\n' + s.rules.map(r => `- ${r}`).join('\n'));
+  if ((s.rules || []).length) paras.push('约束：\n\n' + s.rules.map(r => `- ${ruleText(r)}`).join('\n'));
   return [h, ...paras].join('\n\n'); }
-function skillText(){ const g = (FLOW.globalRules || []).length ? ['约束：\n\n' + FLOW.globalRules.map(r => `- ${r}`).join('\n')] : [];
+function skillText(){ const g = (FLOW.globalRules || []).length ? ['## 约束\n\n' + FLOW.globalRules.map(r => `- ${ruleText(r)}`).join('\n')] : [];
   return [`---\nname: ${FLOW.name}\ndescription: ${FLOW.description}\n---`, `# ${FLOW.name}`, ...g, '## 工作流', ...FLOW.steps.map(stepText)].join('\n\n') + '\n'; }
 
 /* ---- 交互 ---- */
@@ -653,9 +777,10 @@ const closeSheet = () => { $('#sheet').classList.remove('on'); $('#overlay').cla
 function focusStep(id){ closeSheet(); showView('flow'); const el = document.getElementById('s-' + id); if (!el) return; el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   document.querySelectorAll('.item.on').forEach(n => n.classList.remove('on')); const n = document.querySelector(`.item[data-go="${CSS.escape(id)}"]`); n && n.classList.add('on'); }
 /* 脚本：展示做什么、输入、输出和核心流程 */
+const RUNTIME = {sh: 'bash，常见系统自带', py: 'python3，需要另外安装', js: 'node，需要另外安装', mjs: 'node，需要另外安装', go: 'go，需要另外安装'};
 function scriptCard(r){
   const row = (k, v) => v ? `<div class="sc-row"><div class="sc-k">${k}</div><div class="sc-v">${fmt(v)}</div></div>` : '';
-  return `<div class="sc">${row('做什么', r.purpose)}${row('输入', r.input)}${row('输出', r.output)}
+  return `<div class="sc">${row('做什么', r.purpose)}${row('运行环境', RUNTIME[r.path.split('.').pop()])}${row('输入', r.input)}${row('输出', r.output)}
     ${(r.steps || []).length ? `<div class="sc-row"><div class="sc-k">核心流程</div><ol class="sc-flow">${r.steps.map(x => `<li>${fmt(x)}</li>`).join('')}</ol></div>` : ''}</div>`;
 }
 function openRes(p){
@@ -686,7 +811,7 @@ $('#themeBtn').onclick = () => { const c = document.documentElement.getAttribute
 render(); validate(); $('#wf').textContent = skillText();
 let th = ''; try { th = localStorage.getItem('skill-flow-theme') || ''; } catch (e) {}
 const q = new URLSearchParams(location.search).get('theme'); if (q === 'light' || q === 'dark') th = q; setTheme(th);
-if (location.hash === '#text') showView('text'); const rh = location.hash.match(/^#res=(.+)/); if (rh) openRes(decodeURIComponent(rh[1]));
+if (location.hash === '#text') showView('text'); if (location.hash === '#flow') showView('flow'); const rh = location.hash.match(/^#res=(.+)/); if (rh) openRes(decodeURIComponent(rh[1]));
 icons();
 </script>
 </body>

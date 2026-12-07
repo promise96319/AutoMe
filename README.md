@@ -27,7 +27,7 @@ AutoMe 收集我在开发中反复用到的 AI skills 和工作规范。你可�
 
 [draft-feishu-message](skills/draft-feishu-message/SKILL.md) 适合日常用飞书私聊同事或发群通知的人。比如对 AI 说“把这次更新写成项目群通知”，它会先点明变化，再分段列出群成员关心的事项，整条消息可以直接复制。
 
-[improve-workflow](skills/improve-workflow/SKILL.md) 在一次会话结束后复盘这次对话。比如对 AI 说“复盘一下这次对话”，它会从你的每一次纠正和补充中找出流程该改的地方，给出优化提案；你确认后修改 AutoMe 中的 skill 和 rules，提交并同步到已安装的副本。它写死了本机的 AutoMe 仓库路径，仅供个人使用。
+[improve-workflow](skills/improve-workflow/SKILL.md) 分析你在一次会话中的参与，找出下次可以省掉的部分。比如对 AI 说“复盘一下这次对话”，它会指出哪些反复教的做法可以固定成 skill，哪些已有的 skill 没有按预期执行，并给出改进建议。它只给建议，是否采纳由你决定。
 
 ## 2 快速安装
 
