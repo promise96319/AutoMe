@@ -143,8 +143,8 @@ footer{margin-top:44px;color:var(--muted);font-size:13px}
   <!-- 左环站点 -->
   <g class="miss"><rect class="node" x="66" y="104" width="150" height="56" rx="11"/>
     <text class="t" x="141" y="127" text-anchor="middle">入口：选 skill</text><text class="st" x="141" y="148" text-anchor="middle">缺：入口约定</text></g>
-  <g class="warn"><rect class="node" x="364" y="104" width="150" height="56" rx="11"/>
-    <text class="t" x="439" y="127" text-anchor="middle">执行：场景 skill</text><text class="st" x="439" y="148" text-anchor="middle">部分仍是旧格式</text></g>
+  <g class="ok"><rect class="node" x="364" y="104" width="150" height="56" rx="11"/>
+    <text class="t" x="439" y="127" text-anchor="middle">执行：场景 skill</text><text class="st" x="439" y="148" text-anchor="middle">写法已统一</text></g>
   <g class="warn"><rect class="node" x="364" y="310" width="150" height="56" rx="11"/>
     <text class="t" x="439" y="333" text-anchor="middle">验证 ◆验收</text><text class="st" x="439" y="354" text-anchor="middle">散在各 skill 里</text></g>
   <g class="ok"><rect class="node" x="66" y="310" width="150" height="56" rx="11"/>
@@ -202,9 +202,9 @@ footer{margin-top:44px;color:var(--muted);font-size:13px}
         <div class="layer-h"><h3>能力层</h3><span>每次任务时运行 · 用什么完成、怎么串起来</span></div>
         <div class="row"><span class="rl">skill</span>
           <span class="chip ok">fix-bug<small>新规范</small></span>
-          <span class="chip warn">grilling<small>旧格式</small></span>
-          <span class="chip warn">planning<small>旧格式 · 与四层文档重叠</small></span>
-          <span class="chip warn">development<small>旧格式</small></span>
+          <span class="chip ok">grilling<small>新规范</small></span>
+          <span class="chip warn">planning<small>新规范 · 与四层文档重叠</small></span>
+          <span class="chip ok">development<small>新规范</small></span>
           <span class="chip ok">draft-feishu-message<small>可用</small></span>
         </div>
         <div class="row"><span class="rl">编排</span>
@@ -254,7 +254,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px}
     <div class="card"><h3>能力层</h3><ul>
       <li><b><span class="tag p1">P1</span>两套协作规范重叠</b><span>个人全局规范要求按意图、需求、方案、实现四层文档推进；planning 只产出一份设计文档交给 development。同一项目里 AI 不知道以谁为准。</span></li>
       <li><b><span class="tag p2">P2</span>没有入口和收尾约定</b><span>选 skill 靠各自的触发描述，任务结束后复不复盘靠人记得说。</span></li>
-      <li><b><span class="tag p2">P2</span>旧格式 skill 待重审</b><span>planning、development、grilling 没有增补理由，页面是旧模板；“调用 xxx skill 要写明”在两个 skill 里重复。</span></li>
+      <li><b><span class="tag p2">P2</span>planning、development 分支仍然偏多</b><span>写法已经统一，但多数增补的理由只是“旧版这样要求”，没有实际偏差为证，需要在真实使用或实测中逐步精简。</span></li>
       <li><b><span class="tag p3">P3</span>修复中断后无法接续</b><span>fix-bug 暂缓时诊断结论只在当次回复里。</span></li>
     </ul></div>
     <div class="card"><h3>进化层</h3><ul>
@@ -278,7 +278,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px}
       <li><b>试用观察环节</b>：improve-workflow 已改为分析用户参与、只给建议，在真实会话中检验建议是否有用。</li>
       <li><b>用好验证环节</b>：用 test-skill 正式测一遍 fix-bug，为增补提供实测依据。</li>
       <li><b>补齐能力层的编排</b>：加入口和收尾规则。</li>
-      <li><b>用补齐后的进化层重审旧 skill</b>：planning、development、grilling。</li>
+      <li><b>精简 planning 和 development</b>：根据真实使用和实测，去掉没有依据的分支。</li>
     </ol>
   </div>
 </section>
