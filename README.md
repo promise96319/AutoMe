@@ -21,7 +21,9 @@ AutoMe 收集我在开发中反复用到的 AI skills 和工作规范。你可�
 | [development](skills/development/SKILL.md) | 有了确认稿，要按它拆任务、实施并验收。遇到待定的设计变更时，调用 planning skill，确认后按更新的原文继续。 | “按这份已确认的设计实现订单导出，并验证结果。” |
 | [fix-bug](skills/fix-bug/SKILL.md) | 已有功能出现异常。只问原因时先交付诊断，确认修复方案后再改代码、按原场景复测。 | “查一下为什么刷新页面后草稿就丢了。” |
 | [grilling](skills/grilling/SKILL.md) | 有个想法或计划，想先问透其中的取舍。AI 分轮追问，每题给出建议，最后和你核对理解。 | “我想把组内周报自动化，动手前帮我把方案问透。” |
-| [create-skill](skills/create-skill/SKILL.md) | 想把重复工作做成 skill，或修订已有 skill。先审阅 HTML 工作流，确认后编写 `SKILL.md` 并用实例验证。 | “把我写发布说明的做法整理成一个 skill。” |
+| [create-skill](skills/create-skill/SKILL.md) | 想把重复工作做成 skill，或修订已有 skill。先审阅 HTML 设计稿，确认后编写 `SKILL.md` 并用实例验证。 | “把我写发布说明的做法整理成一个 skill。” |
+| [test-skill](skills/test-skill/SKILL.md) | 写好或改好一个 skill，想知道它在真实对话里是否按预期工作。AI 编写用例，由全新的子 Agent 逐轮实测，交付完整对话、结论和复测提示词。 | “实测一下周报 skill，缺日期时它会怎么问我。” |
+| [extract-principles](skills/extract-principles/SKILL.md)（试用中） | 看得出好坏，却说不清标准。AI 给出几种不同的版本，你只管挑选和标注，由它反推背后的原则。 | “这版差点意思，我又说不清，帮我把标准提炼出来。” |
 
 ### 1.3 个人工作流技能
 

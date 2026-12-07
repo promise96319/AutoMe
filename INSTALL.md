@@ -9,6 +9,8 @@
 | Git 提交规范 | 约定提交范围、提交说明和推送时机 | [rules/git-commit.md](rules/git-commit.md) | 默认 |
 | Diff 展示规范 | 查看改动时按文件逐行对照修改前后的内容 | [rules/show-diff.md](rules/show-diff.md) | 默认 |
 | `create-skill` | 指导 AI 创建或修订 skill | [skills/create-skill/](skills/create-skill/) | 按需 |
+| `test-skill` | 用真实对话实测 skill 的主要场景和分支，交付对话实录和结论 | [skills/test-skill/](skills/test-skill/) | 按需 |
+| `extract-principles` | 从用户对不同版本的判断中反推标准（试用中） | [skills/extract-principles/](skills/extract-principles/) | 按需 |
 | `planning` | 与用户确认需求、方案和验收条件，交付一份可供开发接手的设计文档 | [skills/planning/](skills/planning/) | 按需 |
 | `development` | 按确认稿拆任务、实现并验收，设计变更后复核受影响的工作 | [skills/development/](skills/development/) | 按需 |
 | `fix-bug` | 排查程序缺陷，按确认的方案修复并复测原问题 | [skills/fix-bug/](skills/fix-bug/) | 按需 |
